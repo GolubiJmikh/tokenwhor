@@ -122,9 +122,9 @@ const Mechanic = mechanics[game.id];
    ![Главная страница](./screenshots/lab-02-lobby1.png)
    ![Главная страница](./screenshots/lab-02-lobby2.png)
 2. `/games` — игровой зал после клика по пункту меню «Игры».
-   ![игровой зал](./screenshots/игровой зал.png)
+   ![игровой зал](./screenshots/игровой_зал.png)
 3. `/games/mines` — страница игры, открытая из каталога.
-   ![страница игры](./screenshots/страница игры.png)
+   ![страница игры](./screenshots/страница_игры.png)
 4. `/leaderboard?game=mines` — рейтинг по игре.
    ![рейтинг](./screenshots/рейтинг.png)
 5. `/history` — после нажатия «История» в браузере.
