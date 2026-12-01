@@ -19,7 +19,7 @@ export function Hero({ canClaimBonus, onClaimBonus, message }: HeroProps) {
         </p>
 
         <div className="actions">
-          <Link to="/game" className="button primary">
+          <Link to="/games" className="button primary">
             🎰 Начать игру
           </Link>
           <button className="button secondary" disabled={!canClaimBonus} onClick={onClaimBonus}>

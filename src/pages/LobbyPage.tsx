@@ -1,6 +1,7 @@
+import { useWalletContext } from '../hooks/useWalletContext'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { Quest, TokenTransaction } from '../types/token'
+import type { Quest } from '../types/token'
 import { fetchQuestsMock } from '../mocks/api'
 import { Hero } from '../components/Hero'
 import { StatsGrid } from '../components/StatsGrid'
@@ -10,25 +11,10 @@ import { TransactionList } from '../components/TransactionList'
 import { QuestList } from '../components/QuestList'
 import { Loader } from '../components/Loader'
 
-type LobbyPageProps = {
-  isLoading: boolean
-  balance: number
-  level: number
-  progress: number
-  transactions: TokenTransaction[]
-  canClaimBonus: boolean
-  onClaimBonus: () => string
-}
 
-export function LobbyPage({
-  isLoading,
-  balance,
-  level,
-  progress,
-  transactions,
-  canClaimBonus,
-  onClaimBonus,
-}: LobbyPageProps) {
+export function LobbyPage() {
+  const { isLoading, balance, level, progress, transactions, canClaimBonus, claimBonus } =
+    useWalletContext()
   const [message, setMessage] = useState('')
 
   // useState: задания дня, полученные из mock-источника
@@ -52,7 +38,7 @@ export function LobbyPage({
     <>
       <Hero
         canClaimBonus={canClaimBonus && !isLoading}
-        onClaimBonus={() => setMessage(onClaimBonus())}
+        onClaimBonus={() => setMessage(claimBonus())}
         message={message}
       />
 

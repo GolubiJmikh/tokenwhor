@@ -1,17 +1,21 @@
 import { useMemo } from 'react'
-import type { TokenTransaction } from '../types/token'
+import { Link } from 'react-router-dom'
+import { useWalletContext } from '../hooks/useWalletContext'
 import { StatCard } from '../components/StatCard'
+import { shopItems } from '../mocks/shopItems'
 import { formatTokens } from '../utils/format'
 
-type ProfilePageProps = { balance: number; level: number; transactions: TokenTransaction[] }
+export function ProfilePage() {
+  const { balance, level, transactions, purchased } = useWalletContext()
 
-export function ProfilePage({ balance, level, transactions }: ProfilePageProps) {
   const stats = useMemo(() => {
     const gameTx = transactions.filter((tx) => tx.category === 'game')
     return {
       games: gameTx.length,
       wins: gameTx.filter((tx) => tx.amount > 0).length,
-      earned: transactions.filter((tx) => tx.amount > 0).reduce((sum, tx) => sum + tx.amount, 0),
+      earned: transactions
+        .filter((tx) => tx.amount > 0)
+        .reduce((sum, tx) => sum + tx.amount, 0),
     }
   }, [transactions])
 
@@ -19,7 +23,10 @@ export function ProfilePage({ balance, level, transactions }: ProfilePageProps) 
     { icon: '🎯', title: 'Первый шаг', text: 'Совершить первую операцию', done: transactions.length > 0 },
     { icon: '🏆', title: 'Азартный игрок', text: 'Сыграть пять игр', done: stats.games >= 5 },
     { icon: '💎', title: 'Богач', text: 'Накопить 2000 токенов', done: balance >= 2000 },
+    { icon: '🛍️', title: 'Коллекционер', text: 'Купить любой предмет', done: purchased.length > 0 },
   ]
+
+  const ownedItems = shopItems.filter((item) => purchased.includes(item.id))
 
   return (
     <section className="page-section">
@@ -55,6 +62,33 @@ export function ProfilePage({ balance, level, transactions }: ProfilePageProps) 
           ))}
         </div>
       </div>
+
+      <div className="panel">
+        <h2>Купленные предметы</h2>
+        {ownedItems.length === 0 ? (
+          <p className="muted">
+            Пока ничего не куплено.{' '}
+            <Link to="/shop" className="text-link">Перейти в магазин →</Link>
+          </p>
+        ) : (
+          <div className="achievement-list">
+            {ownedItems.map((item) => (
+              <div key={item.id} className="achievement achievement-done">
+                <span>{item.emoji}</span>
+                <div>
+                  <strong>{item.name}</strong>
+                  <p>{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <nav className="page-links" aria-label="Связанные разделы">
+        <Link to="/history" className="text-link">Полная история операций →</Link>
+        <Link to="/leaderboard" className="text-link">Сравнить с другими игроками →</Link>
+      </nav>
     </section>
   )
 }

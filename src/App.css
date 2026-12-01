@@ -273,14 +273,53 @@
 .burger-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burger-open span:nth-child(2) { opacity: 0; }
 .burger-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.game-tile .eyebrow { margin-top: 4px; }
+.game-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px; margin: 16px 0 0; }
+.game-meta div { display: flex; flex-direction: column; }
+.game-meta dt { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.game-meta dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+.mechanic { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 8px; }
+.big-face { font-size: 72px; line-height: 1; min-height: 80px; display: grid; place-items: center; font-weight: 800; color: var(--accent-neon); }
+
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 320px; text-align: left; }
+.field span { font-size: 13px; color: var(--text-muted); }
+.field input {
+  padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.3); color: var(--text); font: inherit;
+}
+.field input[type='range'] { padding: 0; accent-color: var(--accent-neon); }
+.field small { font-size: 12px; }
+.bet-field { margin: 0 auto 20px; }
+
+.choice-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.wheel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 340px; }
+.sector { padding: 12px 0; border-radius: var(--radius-sm); background: rgba(62, 185, 168, 0.18); font-weight: 700; text-align: center; transition: 0.2s; }
+.sector-zero { background: rgba(255, 138, 128, 0.14); color: var(--danger); }
+.sector-hit { background: var(--accent-neon); color: var(--bg-deep); transform: scale(1.1); box-shadow: 0 0 20px rgba(111, 245, 216, 0.6); }
+
+.mines-grid { display: grid; grid-template-columns: repeat(5, 48px); gap: 6px; }
+.mine-cell {
+  width: 48px; height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: rgba(25, 58, 49, 0.9); font-size: 20px; transition: 0.15s;
+}
+.mine-cell:hover:not(:disabled) { border-color: var(--accent-neon); transform: translateY(-2px); }
+.mine-open { background: rgba(62, 185, 168, 0.3); border-color: var(--accent); }
+.mine-boom { background: rgba(255, 138, 128, 0.3); border-color: var(--danger); }
+.mine-cell:disabled { cursor: default; }
+
+.leaderboard-title { font-size: 18px; margin-bottom: 8px; color: var(--text-muted); }
+.leaderboard-hint { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
 /* ---------- Адаптив ---------- */
 @media (max-width: 900px) {
   .topbar { gap: 12px; }
   .burger { display: flex; margin-left: auto; }
   .balance { margin-left: auto; font-size: 14px; }
   .balance span { display: none; }
-
+  .game-meta { grid-template-columns: repeat(2, 1fr); }
+  .mines-grid { grid-template-columns: repeat(5, 1fr); }
+  .mine-cell { width: auto; aspect-ratio: 1; }
   .nav {
     position: absolute;
     top: 100%;

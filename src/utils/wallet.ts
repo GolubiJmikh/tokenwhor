@@ -1,7 +1,6 @@
 import type { Quest, TokenTransaction } from '../types/token'
 
 export const LEVEL_STEP = 500
-export const GAME_COST = 50
 export const DAILY_BONUS = 100
 
 export function getBalance(transactions: TokenTransaction[]) {

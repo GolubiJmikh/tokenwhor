@@ -9,7 +9,7 @@ type HeaderProps = {
 
 const links = [
   { to: '/', label: 'Лобби', end: true },
-  { to: '/game', label: 'Играть' },
+  { to: '/game', label: 'Игры' },
   { to: '/shop', label: 'Магазин' },
   { to: '/profile', label: 'Профиль' },
   { to: '/history', label: 'История' },

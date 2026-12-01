@@ -1,15 +1,11 @@
 import { useState } from 'react'
-import type { ShopItem } from '../types/token'
+import { Link } from 'react-router-dom'
+import { useWalletContext } from '../hooks/useWalletContext'
 import { shopItems } from '../mocks/shopItems'
 import { formatTokens } from '../utils/format'
 
-type ShopPageProps = {
-  balance: number
-  purchased: string[]
-  onBuy: (item: ShopItem) => string
-}
-
-export function ShopPage({ balance, purchased, onBuy }: ShopPageProps) {
+export function ShopPage() {
+  const { balance, purchased, buyItem } = useWalletContext()
   const [message, setMessage] = useState('')
 
   return (
@@ -17,7 +13,8 @@ export function ShopPage({ balance, purchased, onBuy }: ShopPageProps) {
       <p className="eyebrow">Магазин</p>
       <h1>Предметы за токены</h1>
       <p className="page-description">
-        Баланс: <strong>{formatTokens(balance)}</strong>
+        Баланс: <strong>{formatTokens(balance)}</strong>. Не хватает токенов?{' '}
+        <Link to="/games" className="text-link">Сыграть в рулетку</Link>
       </p>
       {message && <p className="message">{message}</p>}
 
@@ -33,7 +30,7 @@ export function ShopPage({ balance, purchased, onBuy }: ShopPageProps) {
               <button
                 className="button secondary"
                 disabled={isPurchased}
-                onClick={() => setMessage(onBuy(item))}
+                onClick={() => setMessage(buyItem(item))}
               >
                 {isPurchased ? 'Куплено' : 'Купить'}
               </button>
@@ -41,6 +38,10 @@ export function ShopPage({ balance, purchased, onBuy }: ShopPageProps) {
           )
         })}
       </div>
+
+      <nav className="page-links" aria-label="Связанные разделы">
+        <Link to="/profile" className="text-link">Купленные предметы в профиле →</Link>
+      </nav>
     </section>
   )
 }
